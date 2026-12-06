@@ -1,0 +1,28 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "asia-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/gcp-gemini-lab:$COMMIT_SHA"
+      - "."
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "asia-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/gcp-gemini-lab:$COMMIT_SHA"
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - "run"
+      - "deploy"
+      - "gcp-gemini-lab"
+      - "--image"
+      - "asia-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/gcp-gemini-lab:$COMMIT_SHA"
+      - "--region"
+      - "asia-east1"
+      - "--allow-unauthenticated"
+      - "--set-secrets"
+      - "GEMINI_API_KEY=GEMINI_API_KEY:latest,ACCESS_TOKEN=ACCESS_TOKEN:latest"
+      - "--set-env-vars"
+      - "GCS_BUCKET_NAME=gcp-gemini-lab-uploads-640776394285"
+images:
+  - "asia-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/gcp-gemini-lab:$COMMIT_SHA"
