@@ -1,0 +1,13 @@
+# 防止 gcloud run deploy / Cloud Build 将本地密钥或虚拟环境上传到云端
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+My_Key/
+*API_Key*
+.venv/
+venv/
+__pycache__/
+outputs/
+stage1_local_gemini/
